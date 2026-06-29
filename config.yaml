@@ -1,0 +1,64 @@
+# /home/salman/thesis/config.yaml
+# All paths confirmed from filesystem scan — do not change without re-verifying
+
+data:
+  # Criminal splits — ONLY these are used
+  cail_train: "data/processed/cail_splits/criminal/train.jsonl"   # 81,132 cases
+  cail_dev:   "data/processed/cail_splits/criminal/dev.jsonl"     # 17,308 cases
+  cail_test:  "data/processed/cail_splits/criminal/test.jsonl"    # 17,409 cases — NEVER index
+
+  # Civil splits — NEVER USE
+  # data/processed/cail_splits/civil/ — wrong domain, excluded entirely
+
+  # Processed chunk outputs
+  chunks_precedents: "data/processed/chunks_precedents.jsonl"
+  chunks_statutes:   "data/processed/chunks_statutes.jsonl"
+
+  # STALE FILES — deleted in Step 2
+  # data/processed/law_articles/law_articles.jsonl  (148K lines, lawrefbook)
+  # data/processed/law_chunks.jsonl                 (148K lines, lawrefbook)
+  # data/processed/bm25/bm25_chunks.pkl             (64MB, wrong corpus)
+
+models:
+  embedder:         "/home/share/models/modelscope/BAAI/bge-m3"
+  reranker:         "/home/share/models/modelscope/bge/bge-reranker-base"
+  llm: "/home/share/models/modelscope/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
+  llm_7b_fallback:  "/home/share/models/modelscope/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+  llm_alt_fallback: "/home/share/models/modelscope/qwen/Qwen2.5-7B-Instruct"
+
+indexes:
+  # Two separate indexes — never merged
+  bm25_precedents:       "indexes/bm25_precedents.pkl"
+  bm25_statutes:         "indexes/bm25_statutes.pkl"
+  faiss_precedents:      "indexes/faiss_precedents.index"
+  faiss_precedents_meta: "indexes/faiss_precedents_meta.jsonl"
+  faiss_statutes:        "indexes/faiss_statutes.index"
+  faiss_statutes_meta:   "indexes/faiss_statutes_meta.jsonl"
+
+retrieval:
+  bm25_k1: 1.6
+  bm25_b: 0.5
+  rrf_constant: 30
+  top_k_precedents: 50
+  top_k_statutes: 20
+  top_k_after_rerank: 30
+  recall_gate_threshold: 0.55   # Recall@50 on dev — must pass before agents run
+
+generation:
+  max_new_tokens: 1024
+  temperature: 0.1
+  do_sample: false
+  repetition_penalty: 1.1
+
+output:
+  courtroom_outputs: outputs/courtroom_outputs.jsonl
+  eval_summary:      "outputs/eval_results_summary.json"
+  retrieval_eval:    "outputs/retrieval_eval_results.json"
+  failed_outputs:    "outputs/failed_outputs.jsonl"
+  missing_articles:  "outputs/missing_articles.txt"
+
+logging:
+  log_dir: "logs/"
+
+reproducibility:
+  seed: 42

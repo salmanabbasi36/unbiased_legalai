@@ -1,0 +1,2 @@
+# Data preprocessing only — no embeddings, no FAISS
+# Python 3.10+

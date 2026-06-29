@@ -1,0 +1,122 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    🔒 OFFLINE QUICK REFERENCE
+         No HuggingFace/GitHub Access - 100% Local Operation
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ YOUR SYSTEM IS NOW FULLY CONFIGURED FOR OFFLINE USE
+
+═══════════════════════════════════════════════════════════════════════════════
+📦 WHAT'S CONFIGURED
+═══════════════════════════════════════════════════════════════════════════════
+
+1. pip Mirror: Tsinghua (https://pypi.tuna.tsinghua.edu.cn/simple)
+   → pip config list shows Tsinghua mirror active
+   → No access to pypi.org needed
+
+2. Models: Local (/home/share/models/modelscope/BAAI/bge-m3)
+   → 2.2 GB BAAI/bge-m3 model cached locally
+   → No HuggingFace access needed
+
+3. Scripts: Offline mode enforced
+   → HF_HUB_OFFLINE=1 set automatically
+   → TRANSFORMERS_OFFLINE=1 set automatically
+   → All processing done locally
+
+═══════════════════════════════════════════════════════════════════════════════
+🚀 QUICK COMMANDS
+═══════════════════════════════════════════════════════════════════════════════
+
+# Interactive search (offline)
+python interactive_search.py
+
+# Courtroom simulation (offline)  
+python courtroom_simulation.py
+
+# Batch queries (offline)
+python interactive_search.py "query1" "query2" "query3"
+
+# System health check
+python quick_check.py
+
+# Test retrieval
+python test_retrieval.py
+
+═══════════════════════════════════════════════════════════════════════════════
+🔍 VERIFY OFFLINE STATUS
+═══════════════════════════════════════════════════════════════════════════════
+
+# Check pip mirror
+pip config list
+# Should show: pypi.tuna.tsinghua.edu.cn
+
+# Check local model
+ls /home/share/models/modelscope/BAAI/bge-m3/config.json
+# Should exist
+
+# Check FAISS index
+ls data/processed/embeddings/law_chunk_index.faiss
+# Should exist
+
+═══════════════════════════════════════════════════════════════════════════════
+📚 DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════════════
+
+OFFLINE_SETUP_GUIDE.md     Complete offline setup guide with troubleshooting
+MODEL_AND_RESOURCES.md     Detailed model and resource documentation
+PROMPT_QUICKSTART.md       How to write effective prompts
+PROMPTING_GUIDE.md         Complete prompting guide
+
+═══════════════════════════════════════════════════════════════════════════════
+🛡️ WHAT'S BLOCKED (NO ACCESS NEEDED)
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ models.huggingface.co   (HuggingFace model hub)
+❌ github.com              (GitHub)
+❌ pypi.org                (Using Tsinghua mirror instead)
+
+✅ All external access blocked - system 100% local
+
+═══════════════════════════════════════════════════════════════════════════════
+🔧 IF YOU NEED TO INSTALL NEW PACKAGES
+═══════════════════════════════════════════════════════════════════════════════
+
+# Using Tsinghua mirror (already configured)
+pip install package-name
+
+# Or explicitly specify mirror
+pip install -i https://pypi.tuna.tsinghua.edu.cn/simple package-name
+
+# Alternative mirrors
+pip install -i https://mirrors.aliyun.com/pypi/simple package-name        # Alibaba
+pip install -i https://repo.huaweicloud.com/repository/pypi/simple package-name  # Huawei
+pip install -i https://mirrors.ustc.edu.cn/pypi/web/simple package-name  # USTC
+
+═══════════════════════════════════════════════════════════════════════════════
+✅ FILES UPDATED
+═══════════════════════════════════════════════════════════════════════════════
+
+interactive_search.py           Offline mode, local models
+courtroom_simulation.py         Offline mode, local models
+OFFLINE_SETUP_GUIDE.md          Complete offline guide (NEW)
+OFFLINE_QUICK_REFERENCE.txt     This file (NEW)
+
+Backups:
+  interactive_search.py.bak
+  courtroom_simulation.py.bak
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 READY TO USE
+═══════════════════════════════════════════════════════════════════════════════
+
+Run: python interactive_search.py
+
+Expected output:
+  🔧 Loading Legal Retrieval System (OFFLINE MODE)...
+     ✓ No HuggingFace access
+     ✓ No GitHub access
+     ✓ Using local models only
+  
+  ✅ System ready: 32,780 law chunks indexed
+  ✅ Offline mode: No internet required
+
+═══════════════════════════════════════════════════════════════════════════════

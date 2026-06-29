@@ -1,0 +1,10 @@
+# FAISS index build (law articles only). Python 3.10+
+# Install: pip install -r requirements-embeddings.txt
+# For GPU: pip uninstall faiss-cpu; pip install faiss-gpu-cu12  (or faiss-gpu-cu11 for CUDA 11)
+sentence-transformers>=2.2.0
+faiss-cpu>=1.7.0
+numpy>=1.24.0
+torch>=2.0.0
+rank_bm25      # for hybrid + rerank eval (bm25_chunks.pkl)
+jieba          # for BM25 tokenization
+FlagEmbedding  # for BGE reranker (default: /home/share/.../bge-reranker-base)
